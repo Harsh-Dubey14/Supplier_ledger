@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="supplierDialog" title="{i18n>dialogTitle}" draggable="true" resizable="true" horizontalScrolling="false" verticalScrolling="true">
+        <content>
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout" class="sapUiNoContentPadding" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false">
+                <f:content>
+                    <Label text="{i18n>supplierIdLabel}" required="true"/>
+                    <Input id="supplierIdInput" value="{SupplierId}" editable="{= !${viewModel>/editMode} }" liveChange=".onValidateInput" valueState="{viewModel>/idState}" placeholder="{i18n>supplierIdPlaceholder}" />
+                    <Label text="{i18n>supplierNameLabel}" required="true"/>
+                    <Input id="supplierNameInput" value="{SupplierName}" liveChange=".onValidateInput" valueState="{viewModel>/nameState}" placeholder="{i18n>supplierNamePlaceholder}" />
+                    <Label text="{i18n>openingBalanceLabel}"/>
+                    <Input id="openingBalanceInput" value="{OpeningBalance}" type="Number" liveChange=".onValidateInput" valueState="{viewModel>/openingState}" />
+                    <Label text="{i18n>debitLabel}"/>
+                    <Input id="debitInput" value="{Debit}" type="Number" liveChange=".onValidateInput" valueState="{viewModel>/debitState}" />
+                    <Label text="{i18n>creditLabel}"/>
+                    <Input id="creditInput" value="{Credit}" type="Number" liveChange=".onValidateInput" valueState="{viewModel>/creditState}" />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="{i18n>saveButtonText}" type="Emphasized" press=".onSaveSupplier"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>cancelButtonText}" press=".onCancelDialog"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

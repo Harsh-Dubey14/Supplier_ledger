@@ -1,0 +1,55 @@
+<mvc:View
+    controllerName="com.sap.fiori.lgr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+    <Page id="page" title="{i18n>appTitle}" class="sapUiContentPadding">
+        <layout:VerticalLayout>
+            <Toolbar>
+                <Title text="{i18n>tableTitle}" level="H2"/>
+                <ToolbarSpacer/>
+                <Button text="{i18n>addButtonText}" press=".onAddSupplier" type="Emphasized" icon="sap-icon://add"/>
+                <Button text="{i18n>editButtonText}" press=".onEditSupplier" type="Transparent" enabled="{viewModel>/isEditEnabled}" icon="sap-icon://edit"/>
+                <Button text="{i18n>deleteButtonText}" press=".onDeleteSupplier" type="Reject" enabled="{viewModel>/isDeleteEnabled}" icon="sap-icon://delete"/>
+            </Toolbar>
+            <Table
+                id="ledgerTable"
+                mode="MultiSelect"
+                selectionChange=".onSelectionChange"
+                inset="false"
+                growing="true"
+                growingScrollToLoad="true"
+                items="{
+                    path: '/ZC_LGR',
+                    sorter: { path: 'SupplierId' }
+                }"
+                noDataText="{i18n>noDataText}"
+                busy="{viewModel>/isBusy}"
+                class="sapUiResponsiveMargin"
+                width="100%">
+                <columns>
+                    <Column minScreenWidth="Tablet" demandPopin="false" hAlign="Begin"><Text text="{i18n>supplierIdLabel}" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="false" hAlign="Begin"><Text text="{i18n>supplierNameLabel}" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="End"><Text text="{i18n>openingBalanceLabel}" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="End"><Text text="{i18n>debitLabel}" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="End"><Text text="{i18n>creditLabel}" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="End"><Text text="{i18n>closingBalanceLabel}" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active">
+                        <cells>
+                            <Text text="{SupplierId}" />
+                            <Text text="{SupplierName}" />
+                            <ObjectNumber number="{OpeningBalance}" unit="₹"/>
+                            <ObjectNumber number="{Debit}" unit="₹"/>
+                            <ObjectNumber number="{Credit}" unit="₹"/>
+                            <ObjectNumber number="{ClosingBalance}" state="{ path: 'ClosingBalance', formatter: '.formatClosingBalanceState' }" unit="₹"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </layout:VerticalLayout>
+    </Page>
+</mvc:View>
