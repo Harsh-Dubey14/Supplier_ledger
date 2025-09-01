@@ -3,20 +3,67 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:f="sap.f"
-    xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
     xmlns:layout="sap.ui.layout">
-    <Page id="page" title="{i18n>appTitle}" class="sapUiContentPadding">
-        <layout:VerticalLayout>
-            <Toolbar>
-                <Title text="{i18n>tableTitle}" level="H2"/>
-                <ToolbarSpacer/>
-                <Button text="{i18n>addButtonText}" press=".onAddSupplier" type="Emphasized" icon="sap-icon://add"/>
-                <Button text="{i18n>editButtonText}" press=".onEditSupplier" type="Transparent" enabled="{viewModel>/isEditEnabled}" icon="sap-icon://edit"/>
-                <Button text="{i18n>deleteButtonText}" press=".onDeleteSupplier" type="Reject" enabled="{viewModel>/isDeleteEnabled}" icon="sap-icon://delete"/>
-            </Toolbar>
+
+    <f:DynamicPage id="dynamicPage" toggleHeaderOnTitleClick="false">
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>appTitle}"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- DynamicPage Header (Filter Area) -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <fb:FilterBar id="filterbar" persistencyKey="myPersKey" useToolbar="false" search=".onFilter">
+                    <fb:filterGroupItems>
+                        <!-- This filter is visible by default -->
+                        <fb:FilterGroupItem groupName="__$INTERNAL$" name="SupplierId" label="{i18n>supplierIdLabel}" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input id="filterSupplierId" placeholder="{i18n>enter SupplierId}"/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <!-- These filters are hidden by default, but available in the 'Adapt Filters' dialog -->
+                        <fb:FilterGroupItem groupName="__$INTERNAL$" name="SupplierName" label="{i18n>supplierNameLabel}" visibleInFilterBar="false">
+                            <fb:control>
+                                <Input id="filterSupplierName" placeholder="{i18n>enter SupplierName}"/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem groupName="__$INTERNAL$" name="OpeningBalance" label="{i18n>openingBalanceLabel}" visibleInFilterBar="false">
+                            <fb:control>
+                                <Input id="filterOpeningBalance" type="Number" placeholder="{i18n>enter OpeningBalance}"/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem groupName="__$INTERNAL$" name="Debit" label="{i18n>debitLabel}" visibleInFilterBar="false">
+                            <fb:control>
+                                <Input id="filterDebit" type="Number" placeholder="{i18n>enterDebit}"/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem groupName="__$INTERNAL$" name="Credit" label="{i18n>creditLabel}" visibleInFilterBar="false">
+                            <fb:control>
+                                <Input id="filterCredit" type="Number" placeholder="{i18n>enter Credit}"/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem groupName="__$INTERNAL$" name="ClosingBalance" label="{i18n>closingBalanceLabel}" visibleInFilterBar="false">
+                            <fb:control>
+                                <Input id="filterClosingBalance" type="Number" placeholder="{i18n>enter ClosingBalance}"/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- DynamicPage Content (Your Table) -->
+        <f:content>
             <Table
                 id="ledgerTable"
-                mode="MultiSelect"
+                mode="SingleSelectLeft"
                 selectionChange=".onSelectionChange"
                 inset="false"
                 growing="true"
@@ -29,6 +76,15 @@
                 busy="{viewModel>/isBusy}"
                 class="sapUiResponsiveMargin"
                 width="100%">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>tableTitle}" level="H2"/>
+                        <ToolbarSpacer/>
+                        <Button text="{i18n>addButtonText}" press=".onAddSupplier" type="Emphasized" icon="sap-icon://add"/>
+                        <Button text="{i18n>editButtonText}" press=".onEditSupplier" type="Transparent" enabled="{viewModel>/isEditEnabled}" icon="sap-icon://edit"/>
+                        <Button text="{i18n>deleteButtonText}" press=".onDeleteSupplier" type="Reject" enabled="{viewModel>/isDeleteEnabled}" icon="sap-icon://delete"/>
+                    </Toolbar>
+                </headerToolbar>
                 <columns>
                     <Column minScreenWidth="Tablet" demandPopin="false" hAlign="Begin"><Text text="{i18n>supplierIdLabel}" /></Column>
                     <Column minScreenWidth="Tablet" demandPopin="false" hAlign="Begin"><Text text="{i18n>supplierNameLabel}" /></Column>
@@ -50,6 +106,6 @@
                     </ColumnListItem>
                 </items>
             </Table>
-        </layout:VerticalLayout>
-    </Page>
+        </f:content>
+    </f:DynamicPage>
 </mvc:View>

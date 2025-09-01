@@ -33,6 +33,50 @@ sap.ui.define([
             this.getView().setModel(oViewModel, "viewModel");
         },
 
+        /**
+         * UPDATED FUNCTION
+         * Triggered by the 'search' event of the FilterBar (the "Go" button).
+         * Gathers values from all filter fields and applies them to the table binding.
+         * @param {sap.ui.base.Event} oEvent The event object.
+         */
+        onFilter: function (oEvent) {
+            // Build filter array
+            var aFilter = [];
+            var oView = this.getView();
+            var sSupplierId = oView.byId("filterSupplierId").getValue();
+            var sSupplierName = oView.byId("filterSupplierName").getValue();
+            var sOpeningBalance = oView.byId("filterOpeningBalance").getValue();
+            var sDebit = oView.byId("filterDebit").getValue();
+            var sCredit = oView.byId("filterCredit").getValue();
+            var sClosingBalance = oView.byId("filterClosingBalance").getValue();
+
+
+            if (sSupplierId) {
+                aFilter.push(new Filter("SupplierId", FilterOperator.Contains, sSupplierId));
+            }
+            if (sSupplierName) {
+                aFilter.push(new Filter("SupplierName", FilterOperator.Contains, sSupplierName));
+            }
+            if (sOpeningBalance) {
+                aFilter.push(new Filter("OpeningBalance", FilterOperator.EQ, sOpeningBalance));
+            }
+            if (sDebit) {
+                aFilter.push(new Filter("Debit", FilterOperator.EQ, sDebit));
+            }
+            if (sCredit) {
+                aFilter.push(new Filter("Credit", FilterOperator.EQ, sCredit));
+            }
+            if (sClosingBalance) {
+                aFilter.push(new Filter("ClosingBalance", FilterOperator.EQ, sClosingBalance));
+            }
+
+            // Get list binding
+            var oBinding = this._oTable.getBinding("items");
+            
+            // Apply filter. If filter array is empty, all items will be shown
+            oBinding.filter(aFilter);
+        },
+
         formatClosingBalanceState: function (fValue) {
             if (fValue < 0) return ValueState.Error;
             if (fValue > 0) return ValueState.Success;
@@ -189,7 +233,7 @@ sap.ui.define([
                     if (sAction === MessageBox.Action.OK) {
                         aSelected.forEach(item => this._oDataModel.remove(item.getBindingContext().getPath()));
                         this._oDataModel.submitChanges({
-                            success: () => MessageToast.show(this.getView().getModel("i18n").getResourceBundle().getText("deleteSuccess")),
+                            success: () => MessageToast.show(this.getView().getModel("i1-8n").getResourceBundle().getText("deleteSuccess")),
                             error: () => MessageBox.error(this.getView().getModel("i18n").getResourceBundle().getText("deleteError"))
                         });
                     }
@@ -216,3 +260,4 @@ sap.ui.define([
         }
     });
 });
+
